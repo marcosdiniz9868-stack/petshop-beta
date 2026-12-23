@@ -1,0 +1,128 @@
+:root {
+  --cobalto: #1c3fae;
+  --noite: #0f2266;
+  --agua: #a9e4df;
+  --azulejo: #eef7f6;
+  --patinho: #ffc938;
+  --branco: #fff;
+  --titulo: "Bricolage Grotesque", system-ui, sans-serif;
+  --margem: clamp(1.25rem, 6vw, 6rem);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font: 1.0625rem/1.65 Figtree, system-ui, sans-serif; color: var(--noite); background: var(--branco); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+ul { list-style: none; }
+address { font-style: normal; }
+h1, h2, h3, .marca { font-family: var(--titulo); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 7.2vw, 6.75rem); font-weight: 800; font-stretch: 80%; line-height: .94; }
+h2 { font-size: clamp(2.1rem, 4.2vw, 3.6rem); font-weight: 700; font-stretch: 85%; }
+h3 { font-size: 1.6rem; font-weight: 700; }
+p { max-width: 62ch; }
+:focus-visible { outline: 3px solid var(--patinho); outline-offset: 3px; box-shadow: 0 0 0 6px var(--noite); }
+section[id] { scroll-margin-top: 4.5rem; }
+.secao { padding: clamp(4rem, 9vw, 8rem) var(--margem); }
+
+.pular { position: absolute; left: 1rem; top: -5rem; background: var(--patinho); padding: .5rem 1rem; z-index: 20; }
+.pular:focus { top: 1rem; }
+
+.topo { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; min-height: 4.5rem; padding: .75rem var(--margem); background: var(--cobalto); color: var(--branco); transition: box-shadow .3s; }
+.topo.rolou { box-shadow: 0 6px 24px rgb(15 34 102 / .35); }
+.marca { font-size: 1.5rem; font-weight: 800; text-decoration: none; }
+.topo nav { display: flex; gap: 2rem; }
+.topo nav a { text-decoration: none; font-weight: 500; padding: .25rem 0; background: linear-gradient(var(--patinho), var(--patinho)) left bottom / 0 3px no-repeat; transition: background-size .3s; }
+.topo nav a:hover, .topo nav a:focus-visible { background-size: 100% 3px; }
+.menu-botao { display: none; font: 700 1rem Figtree, sans-serif; color: inherit; background: none; border: 2px solid currentColor; border-radius: 99px; padding: .4rem 1.1rem; cursor: pointer; }
+
+.botao { display: inline-block; background: var(--patinho); color: var(--noite); font-weight: 700; text-decoration: none; padding: 1rem 1.75rem; border-radius: 99px; transition: transform .25s, background-color .25s; }
+.botao:hover { transform: translateY(-3px); background: #ffd766; }
+
+/* Hero */
+.hero { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; min-height: min(46rem, calc(100svh - 4.5rem)); background: var(--cobalto); color: var(--branco); overflow: hidden; }
+.hero-texto { align-self: center; padding: 4rem 2rem 4rem var(--margem); position: relative; z-index: 2; }
+.hero-texto p { font-size: 1.25rem; max-width: 34ch; margin: 1.5rem 0 2rem; color: var(--azulejo); }
+.hero-texto > * { animation: subir .8s cubic-bezier(.2, .8, .2, 1) both; }
+.hero-texto p { animation-delay: .12s; }
+.hero-texto .botao { animation-delay: .24s; }
+/* a foto entra numa moldura de banheira: topo arredondado */
+.hero-foto { position: relative; margin: 2rem var(--margem) 0 0; border-radius: 50vw 50vw 0 0; overflow: hidden; min-height: 24rem; }
+.hero-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% center; animation: aproximar 1.6s ease-out both; }
+@keyframes subir { from { opacity: 0; translate: 0 2rem; } }
+@keyframes aproximar { from { scale: 1.12; } }
+
+.bolhas { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.bolha { position: absolute; bottom: -6rem; width: var(--t); height: var(--t); left: var(--x); pointer-events: auto; animation: flutuar var(--d) linear var(--atraso) infinite; }
+.bolha::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / .65); background: radial-gradient(circle at 30% 28%, rgb(255 255 255 / .85) 0 7%, rgb(169 228 223 / .08) 16% 55%, rgb(169 228 223 / .45)); transition: transform .25s, opacity .25s; }
+.bolha.estourou::before { transform: scale(1.6); opacity: 0; }
+@keyframes flutuar { to { transform: translate(2rem, -55rem); } }
+
+/* Sobre */
+.sobre { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.sobre img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 1.5rem 12rem 1.5rem 1.5rem; }
+.sobre h2 { margin-bottom: 1.5rem; }
+.sobre p + p { margin-top: 1rem; }
+
+/* Serviços: fundo de azulejo do banheiro */
+.servicos { background-color: var(--agua); background-image: linear-gradient(rgb(255 255 255 / .55) 2px, transparent 2px), linear-gradient(90deg, rgb(255 255 255 / .55) 2px, transparent 2px); background-size: 4rem 4rem; }
+.servicos ul { margin-top: 3rem; background: var(--branco); border-radius: 1.5rem; padding: 0 clamp(1.5rem, 4vw, 3.5rem); }
+.servicos li { display: grid; grid-template-columns: minmax(12rem, 1fr) 1.8fr 17rem; column-gap: 2rem; align-items: center; padding: 2.5rem 0; }
+.servicos li + li { border-top: 2px dashed var(--agua); }
+.servicos h3 { grid-row: span 2; font-size: clamp(2.4rem, 5vw, 4.5rem); font-stretch: 78%; color: var(--cobalto); }
+.servicos li p { grid-column: 2; }
+.servicos .inclui { font-size: .95rem; color: #4a5788; }
+.servicos li a { justify-self: end; grid-column: 3; grid-row: 1 / span 2; font-weight: 700; text-decoration: none; border: 2px solid var(--cobalto); border-radius: 99px; padding: .7rem 1.3rem; text-align: center; transition: background-color .25s, color .25s; }
+.servicos li a:hover { background: var(--cobalto); color: var(--branco); }
+
+/* Produtos: vitrine com alturas desencontradas */
+.produtos > p { margin-top: .75rem; }
+.vitrine { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; align-items: start; }
+.vitrine figure:nth-child(even) { margin-top: 4rem; }
+.vitrine img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 99rem 99rem 1rem 1rem; }
+.vitrine figcaption { margin-top: 1rem; }
+.vitrine h3 { margin-bottom: .35rem; }
+
+/* Contato */
+.contato { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); background: var(--noite); color: var(--branco); }
+.contato address, .contato div > p { margin-top: 1.5rem; }
+.contato address p + p { margin-top: 1.5rem; }
+.contato strong { color: var(--agua); }
+.contato .botao { margin-top: 2rem; }
+.contato iframe { width: 100%; height: 100%; min-height: 24rem; border: 0; border-radius: 1.5rem; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 2rem var(--margem); background: var(--patinho); }
+
+/* só esconde quando o JS está ativo, para o conteúdo nunca sumir sem ele */
+.js .revelar { opacity: 0; translate: 0 1.5rem; transition: opacity .7s, translate .7s; }
+.js .revelar.visivel { opacity: 1; translate: none; }
+
+@media (max-width: 62rem) {
+  .vitrine { grid-template-columns: 1fr 1fr; }
+  .servicos li { grid-template-columns: 1fr; row-gap: .75rem; }
+  .servicos h3, .servicos li p, .servicos li a { grid-column: 1; grid-row: auto; }
+  .servicos li a { justify-self: start; grid-row: auto; }
+}
+
+@media (max-width: 48rem) {
+  .js .menu-botao { display: block; }
+  .js .topo nav { display: none; }
+  .js .topo nav.aberto { display: flex; }
+  .topo nav { flex-direction: column; gap: .75rem; width: 100%; padding-bottom: .5rem; }
+  .topo nav a { align-self: flex-start; }
+  .hero, .sobre, .contato { grid-template-columns: 1fr; }
+  .hero-texto { padding: 3rem var(--margem) 2rem; }
+  .hero-foto { margin: 0 var(--margem); height: 24rem; }
+}
+
+@media (max-width: 30rem) {
+  .vitrine { grid-template-columns: 1fr; }
+  .vitrine figure:nth-child(even) { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before { animation: none !important; transition: none !important; }
+  .bolhas { display: none; }
+  .js .revelar { opacity: 1; translate: none; }
+}
