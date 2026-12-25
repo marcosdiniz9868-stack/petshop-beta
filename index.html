@@ -8,9 +8,11 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231c3fae'/%3E%3Cpath d='M9 13q7-5 14 0-2 8-7 9-5-1-7-9z' fill='%23ffc938'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400;500;700&family=Rubik:wght@900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="js/reactbits.css">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/reactbits.js" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -18,20 +20,24 @@
   <header class="topo">
     <a class="marca" href="#inicio">Focinho Gelado</a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav id="menu" aria-label="Principal">
+    <div id="menu"><nav aria-label="Principal">
+      <a href="#inicio">Início</a>
       <a href="#sobre">Sobre</a>
       <a href="#servicos">Serviços</a>
+      <a href="#precos">Preços</a>
       <a href="#produtos">Produtos</a>
+      <a href="#galeria">Galeria</a>
       <a href="#contato">Contato</a>
-    </nav>
+    </nav></div>
   </header>
 
   <main id="conteudo">
     <section class="hero" id="inicio">
+      <div class="hero-fundo" aria-hidden="true"></div>
       <div class="hero-texto">
-        <h1>Banho tomado, rabo abanando.</h1>
+        <h1><span>Banho tomado,</span> <span>rabo abanando.</span></h1>
         <p>Banho, tosa e cuidados para cães e gatos, feitos com calma, água morna e muito carinho.</p>
-        <a class="botao" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20banho." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        <div class="ima"><a class="botao" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20banho." target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>
       </div>
       <div class="hero-foto">
         <img src="assets/img/banho.jpg" alt="Golden retriever molhado e sorridente durante o banho" width="1600" height="1066" fetchpriority="high">
@@ -46,6 +52,22 @@
         <p>A Focinho Gelado cuida de cães e gatos na Vila Madalena. Antes de qualquer serviço, a gente conversa com você sobre a pele, o pelo, o temperamento e os medos do seu companheiro.</p>
         <p>Cada atendimento tem hora marcada, para o animal esperar menos e voltar para casa mais tranquilo.</p>
       </div>
+    </section>
+
+    <section class="empresa secao" id="empresa">
+      <div>
+        <h2>Aberto das 9h até o último rabo abanar.</h2>
+        <p class="anos"><span class="numero" data-alvo="8" data-sufixo="">8</span> anos cuidando dos cães e gatos do bairro</p>
+      </div>
+      <ul class="dias" aria-label="Hora de fechar em cada dia">
+        <li><span class="pilar"><span class="numero" data-alvo="19" data-sufixo="h">19h</span></span><abbr title="Segunda">Seg</abbr></li>
+        <li><span class="pilar"><span class="numero" data-alvo="19" data-sufixo="h">19h</span></span><abbr title="Terça">Ter</abbr></li>
+        <li><span class="pilar"><span class="numero" data-alvo="19" data-sufixo="h">19h</span></span><abbr title="Quarta">Qua</abbr></li>
+        <li><span class="pilar"><span class="numero" data-alvo="19" data-sufixo="h">19h</span></span><abbr title="Quinta">Qui</abbr></li>
+        <li><span class="pilar"><span class="numero" data-alvo="19" data-sufixo="h">19h</span></span><abbr title="Sexta">Sex</abbr></li>
+        <li><span class="pilar sabado"><span class="numero" data-alvo="17" data-sufixo="h">17h</span></span><abbr title="Sábado">Sáb</abbr></li>
+        <li><span class="pilar folga">Fechado</span><abbr title="Domingo">Dom</abbr></li>
+      </ul>
     </section>
 
     <section class="servicos secao" id="servicos">
@@ -72,6 +94,37 @@
       </ul>
     </section>
 
+    <section class="precos secao" id="precos">
+      <h2>Quanto custa</h2>
+      <p>Vire os cards para ver os preços. O valor final depende do porte e do pelo do seu bicho.</p>
+      <ul>
+        <li><button class="vira" type="button"><span class="faces">
+          <span class="face frente"><strong>Banho</strong> <span>Ver preço</span></span>
+          <span class="face verso"><span>Banho, a partir de</span> <strong>R$ 60</strong> <span>Com limpeza de orelhas e corte de unhas</span></span>
+        </span></button></li>
+        <li><button class="vira" type="button"><span class="faces">
+          <span class="face frente"><strong>Tosa</strong> <span>Ver preço</span></span>
+          <span class="face verso"><span>Tosa, a partir de</span> <strong>R$ 80</strong> <span>Na tesoura ou na máquina</span></span>
+        </span></button></li>
+        <li><button class="vira" type="button"><span class="faces">
+          <span class="face frente"><strong>Banho e tosa</strong> <span>Ver preço</span></span>
+          <span class="face verso"><span>Banho e tosa, a partir de</span> <strong>R$ 120</strong> <span>Os dois no mesmo horário</span></span>
+        </span></button></li>
+        <li><button class="vira" type="button"><span class="faces">
+          <span class="face frente"><strong>Vacina</strong> <span>Ver preço</span></span>
+          <span class="face verso"><span>Vacina, a partir de</span> <strong>R$ 110</strong> <span>Por dose, aplicada por médico-veterinário</span></span>
+        </span></button></li>
+        <li><button class="vira" type="button"><span class="faces">
+          <span class="face frente"><strong>Hidratação</strong> <span>Ver preço</span></span>
+          <span class="face verso"><span>Hidratação, a partir de</span> <strong>R$ 45</strong> <span>Para pelo ressecado ou com nós</span></span>
+        </span></button></li>
+        <li><button class="vira" type="button"><span class="faces">
+          <span class="face frente"><strong>Escovação de dentes</strong> <span>Ver preço</span></span>
+          <span class="face verso"><span>Escovação de dentes, a partir de</span> <strong>R$ 30</strong> <span>Com pasta própria para pets</span></span>
+        </span></button></li>
+      </ul>
+    </section>
+
     <section class="produtos secao" id="produtos">
       <h2>Para levar pra casa</h2>
       <p>Não achou o que procura? Chame no WhatsApp que a gente verifica.</p>
@@ -95,23 +148,71 @@
       </div>
     </section>
 
+    <section class="galeria secao" id="galeria">
+      <div class="galeria-topo">
+        <div>
+          <h2>Entra molhado, sai posando.</h2>
+          <p>Banheira, toalha, tesoura e a foto no final. Toque em uma imagem para ver maior.</p>
+        </div>
+        <div class="cartas" aria-hidden="true">
+          <img src="assets/img/cartas/samoieda.jpg" alt="" width="440" height="440" loading="lazy">
+          <img src="assets/img/cartas/bengal.jpg" alt="" width="440" height="440" loading="lazy">
+          <img src="assets/img/cartas/bicolor.jpg" alt="" width="440" height="440" loading="lazy">
+          <img src="assets/img/cartas/pijama.jpg" alt="" width="440" height="440" loading="lazy">
+          <img src="assets/img/cartas/corgi.jpg" alt="" width="440" height="440" loading="lazy">
+        </div>
+      </div>
+      <div class="mural">
+        <a class="revelar" href="assets/img/galeria/banheira.jpg"><img src="assets/img/galeria/banheira.jpg" alt="Dachshund molhado apoiado na borda da banheira" width="900" height="1350" loading="lazy"></a>
+        <a class="revelar" href="assets/img/galeria/secagem.jpg"><img src="assets/img/galeria/secagem.jpg" alt="Cachorro caramelo sendo secado com luvas de toalha" width="900" height="1131" loading="lazy"></a>
+        <a class="revelar" href="assets/img/galeria/toalha.jpg"><img src="assets/img/galeria/toalha.jpg" alt="Lulu da Pomerânia escovado com uma toalha rosa na cabeça" width="900" height="600" loading="lazy"></a>
+        <a class="revelar" href="assets/img/galeria/tesoura.jpg"><img src="assets/img/galeria/tesoura.jpg" alt="Poodle branco na tosa com tesoura" width="900" height="600" loading="lazy"></a>
+        <a class="revelar" href="assets/img/galeria/espuma.jpg"><img src="assets/img/galeria/espuma.jpg" alt="Cachorro de orelhas em pé espiando de dentro da banheira" width="900" height="1350" loading="lazy"></a>
+        <a class="revelar" href="assets/img/galeria/gravata.jpg"><img src="assets/img/galeria/gravata.jpg" alt="Bichon branco de gravata azul depois da tosa" width="900" height="1350" loading="lazy"></a>
+        <a class="revelar" href="assets/img/galeria/gato.jpg"><img src="assets/img/galeria/gato.jpg" alt="Gato branco e laranja de olhos verdes" width="900" height="1350" loading="lazy"></a>
+        <a class="revelar" href="assets/img/galeria/flor.jpg"><img src="assets/img/galeria/flor.jpg" alt="Golden sentado com uma tulipa na boca" width="900" height="1443" loading="lazy"></a>
+      </div>
+      <dialog class="ampliada" aria-label="Foto ampliada">
+        <form method="dialog"><button>Fechar</button></form>
+        <img alt="">
+        <p></p>
+      </dialog>
+    </section>
+
     <section class="contato secao" id="contato">
       <div>
         <h2>Passe aqui para um cheirinho.</h2>
-        <address>
+        <div class="quadros">
+        <address class="quadro">
           <p><strong>Endereço</strong><br>Rua das Acácias, 128<br>Vila Madalena, São Paulo, SP</p>
           <p><strong>WhatsApp</strong><br><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">(00) 00000-0000</a></p>
         </address>
-        <p><strong>Horários</strong><br>Segunda a sexta, das 9h às 19h<br>Sábado, das 9h às 17h<br>Domingo, fechado</p>
-        <a class="botao" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        <div class="quadro">
+          <p><strong>Horários</strong><br>Segunda a sexta, das 9h às 19h<br>Sábado, das 9h às 17h<br>Domingo, fechado</p>
+        </div>
+        </div>
+        <div class="enviar"><a class="botao" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>
       </div>
       <iframe title="Mapa da Vila Madalena, São Paulo" src="https://www.google.com/maps?q=Vila+Madalena,+S%C3%A3o+Paulo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </section>
   </main>
 
   <footer>
-    <span class="marca">Focinho Gelado</span>
-    <span>Banho, tosa e carinho na Vila Madalena.</span>
+    <div class="gelatina"><span>Pet Shop</span></div>
+    <p class="dica">Passe o mouse, clique ou arraste para brincar</p>
+    <div class="rodape">
+      <div>
+        <a class="marca" href="#inicio">Focinho Gelado</a>
+        <p>Banho, tosa e carinho na Vila Madalena.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="#servicos">Serviços</a>
+        <a href="#precos">Preços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <p>Rua das Acácias, 128<br>WhatsApp <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">(00) 00000-0000</a></p>
+    </div>
   </footer>
 </body>
 </html>

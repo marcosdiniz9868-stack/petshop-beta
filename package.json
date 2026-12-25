@@ -1,0 +1,14 @@
+{
+  "name": "focinho-gelado",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/ilhas.jsx --bundle --minify --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --log-override:unsupported-directive=silent --outfile=js/reactbits.js",
+    "check": "node check.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
